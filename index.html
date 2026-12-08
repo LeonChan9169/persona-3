@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio — [NAMA]</title>
+  <meta name="description" content="Web portofolio bergaya pause menu. Pilih menu untuk melihat karya, skill, dan kontak.">
+  <meta name="theme-color" content="#01063D">
+  <meta name="author" content="[NAMA]">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <!-- Open Graph / kartu pratinjau. GANTI [NAMA] dan GANTI-DENGAN-DOMAIN-KAMU setelah deploy
+       (og:image dan og:url wajib berupa URL absolut agar WhatsApp/Facebook/LinkedIn bisa membacanya). -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Portofolio — [NAMA]">
+  <meta property="og:description" content="Web portofolio bergaya pause menu. Pilih menu untuk melihat karya, skill, dan kontak.">
+  <meta property="og:url" content="https://GANTI-DENGAN-DOMAIN-KAMU/">
+  <meta property="og:image" content="https://GANTI-DENGAN-DOMAIN-KAMU/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Font: bila gagal dimuat, fallback di --font-display / --font-ui tetap terbaca -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700&family=Kanit:wght@800;900&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/transitions.css">
+  <link rel="stylesheet" href="css/screen-persona.css">
+  <link rel="stylesheet" href="css/screen-skill.css">
+  <link rel="stylesheet" href="css/screen-social.css">
+  <link rel="stylesheet" href="css/screen-stats.css">
+  <link rel="stylesheet" href="css/screen-item.css">
+  <link rel="stylesheet" href="css/screen-equip.css">
+  <link rel="stylesheet" href="css/screen-quest.css">
+  <link rel="stylesheet" href="css/screen-calendar.css">
+  <link rel="stylesheet" href="css/screen-system.css">
+</head>
+<body>
+  <!-- Kanvas tetap 1920x1080, di-scale oleh js/stage.js -->
+  <div id="viewport">
+    <div id="stage">
+      <div id="bg" aria-hidden="true"><div class="bg-photo"></div></div>
+      <div id="particles" aria-hidden="true"></div>
+
+      <main id="screens"></main>
+
+      <footer id="footer" hidden>
+        <p class="ft-label">Command</p>
+        <p class="ft-guide" id="ft-guide"></p>
+        <div class="ft-line" aria-hidden="true"></div>
+        <ul class="ft-hints" id="ft-hints"></ul>
+      </footer>
+
+      <p id="legal">Desain terinspirasi menu Persona 3 Reload. Situs ini bukan produk resmi.</p>
+      <div id="notice" role="status" hidden></div>
+      <div id="wipe" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Muncul bila lebar jendela < 1024px -->
+  <div id="desktop-warning" role="alert">
+    <p>Situs ini dibuat untuk desktop. Buka di laptop atau PC.</p>
+  </div>
+
+  <div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Situs ini membutuhkan JavaScript. Aktifkan JavaScript lalu muat ulang halaman.</div>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

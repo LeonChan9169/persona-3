@@ -1,0 +1,723 @@
+{
+  "profile": {
+    "name": "[NAMA]",
+    "role": "[PERAN]",
+    "level": 20,
+    "tagline": "[KALIMAT SINGKAT]",
+    "photo": "assets/img/me.png",
+    "cv": "assets/cv.pdf",
+    "status": "OPEN TO WORK",
+    "years": 2,
+    "next": "[target belajar berikutnya]",
+    "bio": "[Bio singkat 2-3 kalimat: siapa kamu, apa yang kamu bangun, dan apa yang sedang kamu pelajari.]",
+    "bars": {
+      "spirit": 80,
+      "focus": 70
+    },
+    "numbers": [
+      {
+        "label": "Proyek",
+        "value": 3
+      },
+      {
+        "label": "Sertifikat",
+        "value": 0
+      }
+    ],
+    "attributes": {
+      "creativity": 70,
+      "logic": 65,
+      "persistence": 80,
+      "communication": 60,
+      "collab": 75
+    },
+    "education": [
+      {
+        "school": "[SEKOLAH/KAMPUS]",
+        "year": "2023–2026",
+        "major": "[JURUSAN]"
+      }
+    ]
+  },
+  "party": [],
+  "skills": [
+    {
+      "category": "Markup & Style",
+      "icon": "code",
+      "tag": "UTAMA",
+      "level": 40,
+      "projects": 2,
+      "months": 24,
+      "items": [
+        {
+          "name": "HTML",
+          "level": 6,
+          "isNew": false,
+          "note": "[deskripsi singkat kemampuan HTML]",
+          "usedIn": [
+            "p01",
+            "p02"
+          ]
+        },
+        {
+          "name": "CSS",
+          "level": 5,
+          "isNew": false,
+          "note": "[deskripsi singkat kemampuan CSS]",
+          "usedIn": [
+            "p01",
+            "p02"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Pemrograman",
+      "icon": "terminal",
+      "tag": "AKTIF",
+      "level": 25,
+      "projects": 2,
+      "months": 12,
+      "items": [
+        {
+          "name": "JavaScript",
+          "level": 4,
+          "isNew": false,
+          "note": "[deskripsi singkat kemampuan JavaScript]",
+          "usedIn": [
+            "p01",
+            "p03"
+          ]
+        },
+        {
+          "name": "PHP",
+          "level": 3,
+          "isNew": true,
+          "note": "[deskripsi singkat kemampuan PHP]",
+          "usedIn": [
+            "p03"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Backend & Database",
+      "icon": "database",
+      "tag": "BELAJAR",
+      "level": 12,
+      "projects": 1,
+      "months": 5,
+      "items": [
+        {
+          "name": "MySQL",
+          "level": 2,
+          "isNew": true,
+          "note": "[deskripsi singkat kemampuan MySQL]",
+          "usedIn": [
+            "p03"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Alat Kerja",
+      "icon": "branch",
+      "tag": "AKTIF",
+      "level": 20,
+      "projects": 2,
+      "months": 10,
+      "items": [
+        {
+          "name": "Git",
+          "level": 3,
+          "isNew": false,
+          "note": "[deskripsi singkat kemampuan Git]",
+          "usedIn": [
+            "p01",
+            "p03"
+          ]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "p01",
+      "title": "[JUDUL PROYEK 1]",
+      "category": "Web",
+      "level": 40,
+      "year": 2026,
+      "cover": "assets/img/projects/p01.png",
+      "summary": "[1-2 kalimat tentang proyek ini]",
+      "features": [
+        "[fitur 1]",
+        "[fitur 2]",
+        "[fitur 3]"
+      ],
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "stats": {
+        "design": 70,
+        "code": 65,
+        "perf": 80,
+        "a11y": 60,
+        "creative": 75
+      },
+      "next": "[rencana berikutnya]",
+      "links": {
+        "live": "",
+        "repo": ""
+      }
+    },
+    {
+      "id": "p02",
+      "title": "[JUDUL PROYEK 2]",
+      "category": "UI",
+      "level": 25,
+      "year": 2025,
+      "cover": "assets/img/projects/p02.png",
+      "summary": "[1-2 kalimat tentang proyek ini]",
+      "features": [
+        "[fitur 1]",
+        "[fitur 2]"
+      ],
+      "tech": [
+        "Figma",
+        "CSS"
+      ],
+      "stats": {
+        "design": 80,
+        "code": 40,
+        "perf": 60,
+        "a11y": 55,
+        "creative": 85
+      },
+      "next": "[rencana berikutnya]",
+      "links": {
+        "live": "",
+        "repo": ""
+      }
+    },
+    {
+      "id": "p03",
+      "title": "[JUDUL PROYEK 3]",
+      "category": "App",
+      "level": 55,
+      "year": 2026,
+      "cover": "assets/img/projects/p03.png",
+      "summary": "[1-2 kalimat tentang proyek ini]",
+      "features": [
+        "[fitur 1]",
+        "[fitur 2]",
+        "[fitur 3]",
+        "[fitur 4]"
+      ],
+      "tech": [
+        "JavaScript",
+        "PHP",
+        "MySQL"
+      ],
+      "stats": {
+        "design": 60,
+        "code": 75,
+        "perf": 70,
+        "a11y": 50,
+        "creative": 65
+      },
+      "next": "[rencana berikutnya]",
+      "links": {
+        "live": "",
+        "repo": ""
+      }
+    }
+  ],
+  "social": [
+    {
+      "platform": "GitHub",
+      "handle": "@[username]",
+      "rank": 8,
+      "desc": "[Kode sumber proyek, repo pilihan, dan riwayat kontribusi.]",
+      "url": "",
+      "avatar": "assets/img/social/github.svg",
+      "list": [
+        {
+          "label": "[Repo pilihan 1]",
+          "url": ""
+        },
+        {
+          "label": "[Repo pilihan 2]",
+          "url": ""
+        }
+      ],
+      "copy": null
+    },
+    {
+      "platform": "Instagram",
+      "handle": "@[username]",
+      "rank": 6,
+      "desc": "[Cuplikan proses desain dan dokumentasi proyek.]",
+      "url": "",
+      "avatar": "assets/img/social/instagram.svg",
+      "list": [],
+      "copy": null
+    },
+    {
+      "platform": "LinkedIn",
+      "handle": "[Nama Lengkap]",
+      "rank": 5,
+      "desc": "[Profil profesional, pengalaman, dan jejaring kerja.]",
+      "url": "",
+      "avatar": "assets/img/social/linkedin.svg",
+      "list": [],
+      "copy": null
+    },
+    {
+      "platform": "TikTok",
+      "handle": "@[username]",
+      "rank": 3,
+      "desc": "[Video singkat proses coding dan tips web.]",
+      "url": "",
+      "avatar": "assets/img/social/tiktok.svg",
+      "list": [],
+      "copy": null
+    },
+    {
+      "platform": "YouTube",
+      "handle": "[Nama Channel]",
+      "rank": 4,
+      "desc": "[Tutorial dan demo proyek dalam bentuk video.]",
+      "url": "",
+      "avatar": "assets/img/social/youtube.svg",
+      "list": [
+        {
+          "label": "[Playlist pilihan]",
+          "url": ""
+        }
+      ],
+      "copy": null
+    },
+    {
+      "platform": "Email",
+      "handle": "nama@example.com",
+      "rank": 10,
+      "desc": "[Jalur utama untuk kerja sama, tawaran proyek, dan pertanyaan.]",
+      "url": "mailto:nama@example.com",
+      "avatar": "assets/img/social/email.svg",
+      "list": [],
+      "copy": "nama@example.com"
+    },
+    {
+      "platform": "WhatsApp",
+      "handle": "+62 [nomor]",
+      "rank": 9,
+      "desc": "[Respons cepat untuk diskusi proyek. Sebut keperluanmu di pesan pertama.]",
+      "url": "",
+      "avatar": "assets/img/social/whatsapp.svg",
+      "list": [],
+      "copy": "+62 8xx-xxxx-xxxx"
+    }
+  ],
+  "tools": [
+    {
+      "category": "Editor",
+      "icon": "code",
+      "items": [
+        {
+          "name": "VS Code",
+          "years": 2,
+          "isNew": false,
+          "info": "[Fungsi + cara kamu memakai VS Code: menulis kode, ekstensi favorit, shortcut yang sering dipakai.]",
+          "icon": "assets/img/icons/code.svg"
+        },
+        {
+          "name": "Chrome DevTools",
+          "years": 1,
+          "isNew": false,
+          "info": "[Fungsi + cara kamu memakai DevTools: cek layout, console, dan performa halaman.]",
+          "icon": "assets/img/icons/terminal.svg"
+        }
+      ]
+    },
+    {
+      "category": "Desain",
+      "icon": "layers",
+      "items": [
+        {
+          "name": "Figma",
+          "years": 1,
+          "isNew": false,
+          "info": "[Fungsi + cara kamu memakai Figma: wireframe, mockup, dan serah-terima ke kode.]",
+          "icon": "assets/img/icons/layers.svg"
+        }
+      ]
+    },
+    {
+      "category": "Version Control",
+      "icon": "branch",
+      "items": [
+        {
+          "name": "Git",
+          "years": 1,
+          "isNew": false,
+          "info": "[Fungsi + cara kamu memakai Git: commit, branch, dan merge di proyek.]",
+          "icon": "assets/img/icons/branch.svg"
+        },
+        {
+          "name": "GitHub",
+          "years": 1,
+          "isNew": false,
+          "info": "[Fungsi + cara kamu memakai GitHub: menyimpan repo dan menampilkan karya.]",
+          "icon": "assets/img/icons/branch.svg"
+        }
+      ]
+    },
+    {
+      "category": "Hosting",
+      "icon": "database",
+      "items": [
+        {
+          "name": "GitHub Pages",
+          "months": 4,
+          "years": 0.33,
+          "isNew": true,
+          "info": "[Fungsi + cara kamu memakai GitHub Pages: menayangkan situs statis.]",
+          "icon": "assets/img/icons/database.svg"
+        }
+      ]
+    },
+    {
+      "category": "Produktivitas",
+      "icon": "terminal",
+      "items": [
+        {
+          "name": "Notion",
+          "years": 1,
+          "isNew": false,
+          "info": "[Fungsi + cara kamu memakai Notion: catatan belajar dan daftar tugas proyek.]",
+          "icon": "assets/img/icons/terminal.svg"
+        }
+      ]
+    }
+  ],
+  "setups": [
+    {
+      "name": "Front-End",
+      "icon": "code",
+      "slots": {
+        "weapon": {
+          "name": "JavaScript",
+          "score": 40
+        },
+        "armorBody": {
+          "name": "[Framework]",
+          "score": 30
+        },
+        "armorFoot": {
+          "name": "[Build tool]",
+          "score": 30
+        },
+        "accessory": {
+          "name": "[Plugin]",
+          "score": 25
+        },
+        "outfit": {
+          "name": "VS Code + [tema] + [OS]",
+          "score": 0
+        }
+      },
+      "effect": "[Alasan memilih kombinasi ini: kenapa bahasa, framework, dan editor ini cocok untuk proyek front-end kamu.]"
+    },
+    {
+      "name": "Back-End",
+      "icon": "database",
+      "slots": {
+        "weapon": {
+          "name": "PHP",
+          "score": 30
+        },
+        "armorBody": {
+          "name": "[Framework]",
+          "score": 25
+        },
+        "armorFoot": {
+          "name": "[Package manager]",
+          "score": 30
+        },
+        "accessory": {
+          "name": "MySQL",
+          "score": 20
+        },
+        "outfit": {
+          "name": "VS Code + [tema] + [OS]",
+          "score": 0
+        }
+      },
+      "effect": "[Alasan memilih kombinasi ini: kenapa PHP + MySQL untuk proyek yang butuh data.]"
+    },
+    {
+      "name": "Desain",
+      "icon": "layers",
+      "slots": {
+        "weapon": {
+          "name": "Figma",
+          "score": 50
+        },
+        "armorBody": {
+          "name": "[Library komponen]",
+          "score": 35
+        },
+        "armorFoot": {
+          "name": "[Tools aset]",
+          "score": 30
+        },
+        "accessory": {
+          "name": "[Plugin Figma]",
+          "score": 30
+        },
+        "outfit": {
+          "name": "Figma + [tema] + [OS]",
+          "score": 0
+        }
+      },
+      "effect": "[Alasan memilih kombinasi ini: alur dari ide, wireframe, sampai mockup.]"
+    },
+    {
+      "name": "Perangkat Keras",
+      "icon": "terminal",
+      "labels": {
+        "weapon": "Laptop / PC",
+        "armorBody": "Layar",
+        "armorFoot": "Penyimpanan / RAM",
+        "accessory": "Periferal",
+        "outfit": "OS + Browser"
+      },
+      "slots": {
+        "weapon": {
+          "name": "[Laptop / PC]",
+          "score": 40
+        },
+        "armorBody": {
+          "name": "[Layar]",
+          "score": 35
+        },
+        "armorFoot": {
+          "name": "[RAM / SSD]",
+          "score": 30
+        },
+        "accessory": {
+          "name": "[Mouse / keyboard]",
+          "score": 30
+        },
+        "outfit": {
+          "name": "[OS] + [Browser]",
+          "score": 0
+        }
+      },
+      "effect": "[Alasan memilih perangkat ini: cukup untuk coding sehari-hari dan membuka banyak tab.]"
+    }
+  ],
+  "quests": [
+    {
+      "no": 1,
+      "title": "[PERAN / PROYEK 1]",
+      "period": "[2025–sekarang]",
+      "status": "In Progress",
+      "type": "[Magang / Freelance / Proyek]",
+      "org": "[INSTANSI / KLIEN]",
+      "tasks": [
+        "[tanggung jawab 1]",
+        "[tanggung jawab 2]",
+        "[hasil terukur, mis. angka atau dampak]"
+      ]
+    },
+    {
+      "no": 2,
+      "title": "[PERAN / PROYEK 2]",
+      "period": "[2024–2025]",
+      "status": "Done",
+      "type": "[Magang / Freelance / Proyek]",
+      "org": "[INSTANSI / KLIEN]",
+      "tasks": [
+        "[tanggung jawab 1]",
+        "[hasil terukur]"
+      ]
+    },
+    {
+      "no": 3,
+      "title": "[PERAN / PROYEK 3]",
+      "period": "[2023–2024]",
+      "status": "Done",
+      "tasks": [
+        "[tanggung jawab 1]"
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "no": 1,
+      "title": "[NAMA SERTIFIKAT 1]",
+      "date": "[YYYY-MM]",
+      "status": "Earned",
+      "locked": false,
+      "issuer": "[PENERBIT]",
+      "url": ""
+    },
+    {
+      "no": 2,
+      "title": "[TARGET SERTIFIKAT 2]",
+      "date": "",
+      "status": "Locked",
+      "locked": true,
+      "issuer": "[PENERBIT]",
+      "hint": "[target belajar, mis. rencana semester depan]"
+    },
+    {
+      "no": 3,
+      "title": "[TARGET SERTIFIKAT 3]",
+      "date": "",
+      "status": "Locked",
+      "locked": true,
+      "issuer": "[PENERBIT]"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-15",
+      "title": "[RILIS PROYEK 1]",
+      "type": "project",
+      "desc": "[1 baris: apa yang dirilis]"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "[DEADLINE TUGAS]",
+      "type": "deadline",
+      "desc": "[1 baris: apa yang harus selesai]"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "[ACARA / MEETUP]",
+      "type": "event",
+      "desc": "[1 baris: acara apa dan di mana]"
+    },
+    {
+      "date": "2027-01-05",
+      "title": "[SERTIFIKAT 1]",
+      "type": "certificate",
+      "desc": "[1 baris: sertifikat yang diraih]"
+    },
+    {
+      "date": "2027-01-20",
+      "title": "[RILIS PROYEK 2]",
+      "type": "project",
+      "desc": "[1 baris: apa yang dirilis]"
+    },
+    {
+      "date": "2020-07",
+      "title": "[NAMA SEKOLAH]",
+      "type": "edu",
+      "place": "[LOKASI]",
+      "level": 1,
+      "duration": "[3 tahun]"
+    },
+    {
+      "date": "2023-07",
+      "title": "[NAMA KAMPUS / PROGRAM STUDI]",
+      "type": "edu",
+      "place": "[LOKASI]",
+      "level": 5,
+      "duration": "[sekarang]"
+    },
+    {
+      "date": "2025-06",
+      "title": "[PERAN MAGANG / PROYEK]",
+      "type": "work",
+      "place": "[LOKASI]",
+      "level": 10,
+      "duration": "[6 bulan]"
+    }
+  ],
+  "availability": {
+    "open": true,
+    "from": "2027-01",
+    "cards": [
+      {
+        "type": "Freelance",
+        "status": "Tersedia",
+        "note": "[catatan: jenis proyek yang diterima]",
+        "hours": [
+          "day",
+          "night"
+        ]
+      },
+      {
+        "type": "Full-time",
+        "status": "Terbuka",
+        "note": "[catatan: posisi yang dicari]",
+        "hours": [
+          "day"
+        ]
+      },
+      {
+        "type": "Kolaborasi",
+        "status": "Terbuka",
+        "note": "[catatan: proyek bersama / open source]",
+        "hours": [
+          "night"
+        ]
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "term": "HTML",
+      "desc": "Bahasa untuk menyusun isi halaman web: judul, paragraf, gambar, dan tautan."
+    },
+    {
+      "term": "CSS",
+      "desc": "Bahasa untuk mengatur tampilan halaman: warna, ukuran, jarak, dan tata letak."
+    },
+    {
+      "term": "JavaScript",
+      "desc": "Bahasa pemrograman yang membuat halaman web bisa bergerak dan merespons klik atau tombol."
+    },
+    {
+      "term": "API",
+      "desc": "Pintu resmi bagi satu program untuk meminta data atau fitur dari program lain."
+    },
+    {
+      "term": "Responsive",
+      "desc": "Tampilan yang menyesuaikan diri dengan ukuran layar, dari ponsel sampai monitor besar."
+    },
+    {
+      "term": "Framework",
+      "desc": "Kerangka kode siap pakai yang mempercepat pembuatan aplikasi, misalnya React atau Laravel."
+    },
+    {
+      "term": "Git",
+      "desc": "Alat pencatat riwayat perubahan kode, sehingga kita bisa kembali ke versi sebelumnya."
+    },
+    {
+      "term": "Repository",
+      "desc": "Tempat menyimpan satu proyek beserta riwayat perubahannya, mis. di GitHub."
+    },
+    {
+      "term": "Front-End",
+      "desc": "Bagian aplikasi yang dilihat dan dipakai langsung oleh pengunjung."
+    },
+    {
+      "term": "Back-End",
+      "desc": "Bagian di balik layar yang mengolah data, menyimpan, dan menjalankan aturan aplikasi."
+    },
+    {
+      "term": "Deploy",
+      "desc": "Mengunggah situs ke server atau hosting supaya bisa dibuka orang lain lewat internet."
+    },
+    {
+      "term": "UI/UX",
+      "desc": "UI adalah tampilan antarmuka; UX adalah kenyamanan pengguna saat memakainya."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+/* screen-system.css — Part 8 (SYSTEM). Warna/font hanya dari token :root (0.4). */
+.screen--system { overflow: hidden; }
+.sk { transform: skewX(-12deg); }
+.sk > .in { display: block; transform: skewX(12deg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Submenu melingkar ---------- */
+.sy-disc { position: absolute; left: -2010px; top: -1210px; width: 3500px; height: 3500px; border-radius: 50%;
+  background: linear-gradient(100deg, var(--blue-700), var(--blue-600) 62%, var(--cyan-400)); opacity: .92; }
+.sy-wm { position: absolute; left: -60px; bottom: -150px; font: italic 900 440px/1 var(--font-display); letter-spacing: -.02em;
+  color: var(--black); transform: skewX(-12deg); white-space: nowrap; }
+.sy-menu.is-away { visibility: hidden; }
+.sy-list { position: absolute; left: 0; top: 0; margin: 0; padding: 0; list-style: none; outline: none; }
+.sy-it { position: absolute; left: 0; top: 0; height: 64px; margin-top: -32px; line-height: 64px; cursor: pointer;
+  font: italic 800 52px var(--font-display); letter-spacing: -.02em; white-space: nowrap; transform-origin: 0 50%;
+  color: var(--cyan-300); text-shadow: 0 0 10px var(--cyan-400); }
+.sy-it.is-sel { color: var(--black); text-shadow: none; }
+.sy-strip { position: absolute; left: 0; top: 0; width: 700px; height: 100px; margin-top: -50px; transform-origin: 0 50%; }
+.sy-strip::before, .sy-strip::after { content: ""; position: absolute; inset: 0; }
+.sy-strip::before { background: var(--red); transform: translate(8px, 8px); }
+.sy-strip::after { background: var(--white); }
+.sy-menu.is-ready .sy-it, .sy-menu.is-ready .sy-strip { transition: transform 180ms var(--ease); }
+
+/* ---------- Sub-layar ---------- */
+.sy-sub { position: absolute; inset: 0; animation: sy-in 200ms var(--ease) both; }
+@keyframes sy-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.sy-ld, .sy-rw { position: absolute; inset: 0; background: var(--navy-900); }
+.sy-cf, .sy-sv { position: absolute; inset: 0; }
+.sy-ld__wm { position: absolute; left: -40px; bottom: -120px; font: italic 900 380px/1 var(--font-display); letter-spacing: -.02em;
+  color: var(--blue-400); opacity: .25; transform: skewX(-12deg); white-space: nowrap; }
+.sy-tabs { position: absolute; left: 120px; top: 90px; display: flex; gap: 12px; }
+.sy-pill { font: italic 700 24px var(--font-ui); padding: 6px 28px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--cyan-300); background: transparent; color: var(--cyan-300); }
+.sy-pill[aria-selected="true"] { background: var(--white); border-color: var(--white); color: var(--black); }
+.sy-box { position: absolute; left: 120px; top: 190px; width: 640px; height: 504px; overflow: hidden; }
+.sy-rows { margin: 0; padding: 0; list-style: none; }
+.sy-row { height: 56px; padding-left: 44px; position: relative; color: var(--cyan-300); font: italic 700 28px/56px var(--font-ui); }
+.sy-row::before { content: ""; position: absolute; left: 18px; top: 24px; width: 9px; height: 9px; background: currentColor; transform: rotate(45deg); }
+.sy-row.is-sel { background: var(--white); color: var(--black); outline: 3px solid var(--red); outline-offset: -3px; }
+.sy-bar { position: absolute; left: 96px; top: 190px; width: 8px; height: 504px; background: var(--black); }
+.sy-bar i { display: block; width: 100%; background: var(--white); }
+.sy-desc { position: absolute; left: 860px; top: 190px; width: 860px; min-height: 360px; background: var(--black); color: var(--white); }
+.sy-desc .in { padding: 40px 72px; white-space: normal; }
+.sy-desc h2 { margin: 0 0 20px; font: italic 900 56px/1.05 var(--font-display); letter-spacing: -.02em; color: var(--cyan-300); text-transform: uppercase; }
+.sy-desc p { margin: 0; font: italic 600 30px/1.5 var(--font-ui); }
+
+/* Config */
+.sy-box--cf { width: 980px; height: 504px; }
+.cf-row { height: 64px; margin-bottom: 8px; background: var(--black); color: var(--cyan-300); }
+.cf-row .in { display: flex; justify-content: space-between; align-items: center; height: 100%; padding: 0 36px; font: italic 700 28px var(--font-ui); }
+.cf-row.is-sel { background: var(--white); color: var(--black); outline: 3px solid var(--red); }
+.cf-v { display: flex; align-items: center; }
+.cf-v b { min-width: 72px; margin-left: 16px; text-align: right; font-weight: 700; }
+.cf-tg { position: relative; display: inline-block; width: 72px; height: 28px; background: var(--blue-700); transform: skewX(-12deg); }
+.cf-tg i { position: absolute; left: 3px; top: 3px; width: 30px; height: 22px; background: var(--white); transition: transform 180ms var(--ease); }
+.cf-tg[data-on="1"] { background: var(--cyan-400); }
+.cf-tg[data-on="1"] i { transform: translateX(36px); }
+.cf-sl { position: relative; display: inline-block; width: 240px; height: 12px; background: var(--blue-700); transform: skewX(-12deg); overflow: hidden; }
+.cf-sl i { position: absolute; inset: 0; background: var(--cyan-400); transform-origin: 0 50%; transition: transform 180ms var(--ease); }
+.cf-me { position: absolute; right: 40px; bottom: 0; height: 760px; max-width: 700px; object-fit: contain; object-position: bottom right;
+  filter: grayscale(1) contrast(1.1); mix-blend-mode: screen; opacity: .8; pointer-events: none; }
+
+/* Rewind */
+.sy-box--rw { left: 200px; top: 110px; width: 1480px; height: 704px; padding-top: 8px; }
+.rw-bar { left: 160px; top: 110px; height: 704px; }
+.rw-row { height: 80px; margin-bottom: 8px; background: var(--black); color: var(--cyan-300); position: relative; transition: transform 180ms var(--ease); }
+.rw-row .in { display: grid; grid-template-columns: 170px 56px 1fr 280px 100px 160px; align-items: center; height: 100%; padding: 0 32px; font: italic 700 26px var(--font-ui); }
+.rw-row .rw-t { font-weight: 700; padding-right: 16px; overflow: hidden; text-overflow: ellipsis; }
+.rw-row.sk.is-sel { background: var(--white); color: var(--black); transform: skewX(-12deg) scale(1.06); z-index: 1; }
+.rw-row.is-sel::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; background: var(--pink); }
+.rw-i svg { width: 30px; height: 30px; fill: currentColor; display: block; }
+
+/* Save */
+.sy-sv__box { position: absolute; left: 160px; top: 200px; width: 920px; }
+.sy-sv h2 { margin: 0 0 28px; font: italic 900 72px/1 var(--font-display); letter-spacing: -.02em; color: var(--white); }
+.sy-btn { display: block; width: 100%; height: 84px; margin-bottom: 16px; border: 0; padding: 0; cursor: pointer; text-decoration: none;
+  background: var(--black); color: var(--cyan-300); font: italic 800 34px/84px var(--font-display); text-align: left; }
+.sy-btn .in { padding: 0 40px; }
+.sy-btn.is-sel { background: var(--white); color: var(--black); outline: 3px solid var(--red); }
+.sy-btn[aria-disabled="true"] { opacity: .6; cursor: default; }
+.sy-note { margin: 24px 0 0; font: italic 600 24px var(--font-ui); color: var(--cyan-300); word-break: break-all; }
+
+/* ---------- Pengaturan global dari CONFIG (berlaku di seluruh situs) ---------- */
+html.cfg-noparticles #particles, html.cfg-hc #particles { display: none; }
+html.cfg-noblur .bg-photo { filter: none !important; }
+html.cfg-hc .bg-photo { display: none; }
+html.cfg-hc { --blue-400: #D6E8FF; --cyan-300: #FFFFFF; }
+@media (prefers-reduced-motion: reduce) {
+  .sy-sub, .sy-menu.is-ready .sy-it, .sy-menu.is-ready .sy-strip, .rw-row, .cf-tg i, .cf-sl i { animation: none; transition: none; }
+}

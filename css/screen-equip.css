@@ -1,0 +1,133 @@
+/* screen-equip.css — Part 5: EQUIP (Setup). Referensi video 0:16–0:20 dan 2:28–2:44.
+   Hanya transform / opacity / translate yang dianimasikan. Warna dan font dari token. */
+
+/* Ikon: mask SVG (warna ikut currentColor); huruf pertama bila file tidak ada */
+.eq-ic { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px;
+  font: 900 18px/1 var(--font-display); font-style: italic; border: 2px solid currentColor; transform: skewX(var(--skew)); }
+.eq-ic.has-mask { border: 0; background: currentColor; font-size: 0; transform: none;
+  -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+
+/* ---------- Daftar setup kiri: batang hitam miring (baris 64px, maks 10) ---------- */
+.el { position: absolute; left: 0; top: 232px; width: 700px; z-index: 2; }
+.el-view { height: 640px; overflow: hidden; }
+.el-rows { outline: none; transition: transform 180ms var(--ease); }
+.el-row { position: relative; isolation: isolate; height: 64px; display: flex; align-items: center; cursor: pointer;
+  color: var(--cyan-300); font: 700 24px/1 var(--font-ui); font-style: italic; white-space: nowrap; }
+.el-row::before { content: ""; position: absolute; inset: 5px 50px 5px -80px; z-index: -1; background: var(--black); transform: skewX(var(--skew)); }
+.el-row.is-sel::before { background: var(--white); box-shadow: 0 0 0 3px var(--red), 10px 0 0 3px var(--red); }
+.el-row.is-cur::before { background: var(--navy-900); box-shadow: inset 0 0 0 2px var(--cyan-300); }
+.el-in { display: flex; align-items: center; gap: 16px; width: 100%; padding: 0 84px 0 50px; }
+.is-ready .el-in { transition: translate 180ms var(--ease); }
+.el-row.is-sel { color: var(--black); }
+.el-row.is-sel .el-in { translate: 22px 0; }
+.el-nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 900 26px/1.1 var(--font-display);
+  font-style: italic; text-transform: uppercase; letter-spacing: -.02em; color: var(--white); }
+.el-row.is-sel .el-nm { color: var(--black); }
+.el-sc { display: flex; align-items: baseline; gap: 6px; width: 110px; color: var(--yellow); font: 900 28px/1 var(--font-display); }
+.el-sc.is-zero { opacity: .45; }
+.el-sc small { font: 700 14px/1 var(--font-ui); }
+.el-row.is-sel .el-sc { color: var(--black); }
+.el-legend { margin: 14px 0 0 50px; font: 600 16px/1.3 var(--font-ui); font-style: italic; color: var(--cyan-300); }
+
+/* ---------- Kanan: header setup + 5 slot + Effect ---------- */
+.es { position: absolute; left: 720px; top: 186px; width: 700px; z-index: 3; }
+.es-head { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+.es-arr { display: flex; align-items: center; gap: 12px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--white); }
+.es-arr b { font: 900 60px/1 var(--font-display); font-style: italic; color: var(--white); text-shadow: 4px 4px 0 var(--red); }
+.es-arr i { width: 26px; height: 36px; background: var(--red); }
+.es-arr--l i { clip-path: polygon(100% 0, 55% 0, 0 50%, 55% 100%, 100% 100%, 45% 50%); }
+.es-arr--r i { clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%); }
+.es-arr:focus-visible { outline: 3px solid var(--cyan-300); outline-offset: 6px; }
+.es-mid { min-width: 0; text-align: center; }
+.es-name { margin: 0; max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: 900 36px/1.05 var(--font-display); font-style: italic; text-transform: uppercase; letter-spacing: -.02em;
+  color: var(--white); text-shadow: 3px 3px 0 var(--navy-900); }
+.es-dots { display: flex; justify-content: center; align-items: center; gap: 14px; height: 12px; margin-top: 10px; }
+.es-dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--white); opacity: .5; }
+.es-dots i.on { opacity: 1; box-shadow: 0 0 0 3px var(--navy-900), 0 0 0 5px var(--white); }
+.es-dots span { font: 700 18px/1 var(--font-ui); font-style: italic; color: var(--white); }
+
+/* Slot: label kecil miring + baris */
+.es-slots { margin-top: 8px; outline: none; }
+.esl { position: relative; height: 88px; cursor: pointer; animation: rowIn 300ms var(--ease) both; animation-delay: calc(var(--i) * 40ms + 60ms); }
+.esl-lbl { position: absolute; left: 8px; top: 0; z-index: 1; display: flex; align-items: center; gap: 10px;
+  padding: 2px 22px 2px 16px; background: var(--navy-900); color: var(--white);
+  font: 700 15px/1.3 var(--font-ui); font-style: italic; transform: skewX(var(--skew)); }
+.esl-lbl span { color: var(--cyan-300); font-weight: 600; }
+.esl-row { position: absolute; left: 0; right: 0; top: 24px; height: 58px; display: flex; align-items: center;
+  isolation: isolate; color: var(--cyan-300); font: 700 26px/1 var(--font-ui); font-style: italic; white-space: nowrap; }
+.esl-row::before { content: ""; position: absolute; inset: 0 24px 0 8px; z-index: -1; background: rgba(1, 6, 61, .42); transform: skewX(var(--skew)); }
+.esl.is-sel .esl-row { color: var(--black); }
+.esl.is-sel .esl-row::before { background: var(--white); box-shadow: 0 0 0 3px var(--red), 8px 0 0 3px var(--red); } /* putih + outline merah */
+.esl.is-sel .esl-lbl { background: var(--black); }
+.esl-in { display: flex; align-items: center; gap: 16px; width: 100%; padding: 0 56px 0 44px; }
+.is-ready .esl-in { transition: translate 180ms var(--ease); }
+.esl.is-sel .esl-in { translate: 14px 0; }
+.esl-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.esl-sc { display: flex; align-items: baseline; gap: 10px; color: var(--cyan-300); }
+.esl-sc small { font: 700 17px/1 var(--font-ui); }
+.esl-sc strong { min-width: 66px; text-align: right; font: 900 36px/1 var(--font-display); font-style: italic; color: var(--white); }
+.esl-sc u { text-decoration: none; opacity: .4; }
+.esl.is-sel .esl-sc { color: var(--black); }
+.esl.is-sel .esl-sc strong { color: var(--black); }
+.esl-dl { display: none; font: 900 20px/1 var(--font-ui); font-style: normal; }
+.is-cmp .esl-dl { display: inline; }
+.esl-dl.up { color: var(--yellow); }
+.esl-dl.down { color: var(--pink); }
+.esl-dl.same { color: var(--blue-400); }
+.esl.is-sel .esl-dl.up { color: var(--blue-600); }
+.esl.is-sel .esl-dl.down { color: var(--red); }
+.esl.is-sel .esl-dl.same { color: var(--black); }
+
+/* Panel Effect */
+.ef { margin: 18px 0 0 6px; width: 680px; background: var(--navy-900); border-right: 8px solid var(--cyan-300); transform: skewX(var(--skew)); }
+.ef-in { min-height: 132px; padding: 14px 44px 16px; transform: skewX(calc(var(--skew) * -1)); }
+.ef-top { display: flex; align-items: center; gap: 14px; margin: 0 0 10px; }
+.ef-pill { padding: 3px 24px; border-radius: 999px; background: var(--cyan-300); color: var(--navy-900); font: 700 20px/1.2 var(--font-ui); font-style: italic; }
+.ef-top b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: 900 26px/1.1 var(--font-display); text-transform: uppercase; letter-spacing: -.02em; color: var(--white); }
+.ef-txt { display: flex; align-items: flex-start; gap: 14px; margin: 0; }
+.ef-txt .ii-pill { flex: none; margin-top: 2px; padding: 3px 16px; border: 2px solid var(--cyan-300); border-radius: 999px;
+  color: var(--cyan-300); font: 700 15px/1.2 var(--font-ui); font-style: italic; }
+.ef-txt > span:last-child { min-width: 0; font: 600 20px/1.35 var(--font-ui); color: var(--cyan-300);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- Panel perbandingan (muncul saat pindah setup, C = pasang) ---------- */
+.ec { position: absolute; left: 1440px; top: 186px; width: 436px; z-index: 4;
+  background: var(--navy-900); border-left: 8px solid var(--yellow); transform: translateX(520px) skewX(var(--skew));
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: transform 220ms var(--ease), opacity 160ms linear, visibility 0s linear 220ms; }
+.ec.is-on { transform: translateX(0) skewX(var(--skew)); opacity: 1; visibility: visible;
+  transition: transform 220ms var(--ease), opacity 160ms linear, visibility 0s; }
+/* padding kiri/kanan besar: tepi panel miring ±41px dari tengah, teks tidak boleh terpotong */
+.ec-in { padding: 16px 66px 18px 64px; transform: skewX(calc(var(--skew) * -1)); }
+.ec h3 { margin: 0 0 6px; font: 700 16px/1 var(--font-ui); font-style: italic; text-transform: uppercase; color: var(--yellow); }
+.ec-names { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 700 18px/1.2 var(--font-ui); font-style: italic; color: var(--cyan-300); }
+.ec-names span, .ec-names b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ec-names b { color: var(--white); font-weight: 900; }
+.ec-r { padding: 8px 0 9px; border-top: 2px solid rgba(255, 255, 255, .85); }
+.ec-l { display: flex; align-items: baseline; gap: 10px; }
+.ec-l b { flex: 1; min-width: 0; font: 700 18px/1.1 var(--font-ui); font-style: italic; color: var(--white); }
+.ec-l span { font: 900 20px/1 var(--font-display); font-style: italic; color: var(--cyan-300); }
+.ec-l span u { text-decoration: none; opacity: .4; }
+.ec-l em { min-width: 64px; text-align: right; font: 900 17px/1 var(--font-display); font-style: normal; }
+.ec-l em.up { color: var(--yellow); }
+.ec-l em.down { color: var(--pink); }
+.ec-l em.same, .ec-l em.nil { color: var(--blue-400); }
+.ec-r p { margin: 4px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 15px/1.2 var(--font-ui); color: var(--cyan-300); }
+.ec-total { margin-top: 2px; }
+.ec-total .ec-l b { color: var(--yellow); }
+.ec-none { margin: 0 0 10px; font: 600 16px/1.3 var(--font-ui); color: var(--cyan-300); }
+
+/* ---------- Ilustrasi diri duotone kanan-bawah + alas footer ---------- */
+.eq-me { position: absolute; right: -40px; bottom: 0; width: 560px; height: 820px; z-index: 1; pointer-events: none; }
+.eq-me img { display: block; height: 100%; width: auto; margin-left: auto; transform: scaleX(-1) rotate(4deg);
+  filter: grayscale(1) contrast(1.25) brightness(1.1); mix-blend-mode: screen; opacity: .8; }
+.eq-fshade { position: absolute; right: 0; bottom: 0; width: 800px; height: 210px; z-index: 5; pointer-events: none;
+  background: linear-gradient(to top, rgba(1, 6, 61, .92) 30%, rgba(1, 6, 61, 0)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .el-rows, .is-ready .el-in, .is-ready .esl-in { transition: none; }
+  .esl { animation: none; }
+  .ec, .ec.is-on { transition: none; }
+}

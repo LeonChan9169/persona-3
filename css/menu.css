@@ -1,0 +1,135 @@
+/* ==========================================================================
+   menu.css — Layar judul + Pause Menu (Home)
+   Referensi video: 0:08–0:20 (menu utama), 1:48, 2:24.
+   Posisi item melengkung dihitung di js/main.js (konstanta ARC); CSS hanya
+   membaca variabel --x --y --rot --s per item.
+   ========================================================================== */
+
+/* ---------- Layar judul ---------- */
+.screen--title { background: var(--black); cursor: pointer; }
+
+.title-slab {
+  position: absolute; left: -260px; top: 360px; width: 2500px; height: 330px;
+  background: var(--navy-900);
+  transform: rotate(-8deg) skewX(-12deg);
+}
+.title-stripe {
+  position: absolute; left: -260px; top: 640px; width: 2500px; height: 10px;
+  background: var(--red);
+  transform: rotate(-8deg) skewX(-12deg);
+}
+
+.title-block { position: absolute; left: 150px; top: 270px; max-width: 1650px; }
+.title-role {
+  margin: 0 0 4px; font: 900 56px/1 var(--font-display);
+  text-transform: uppercase; letter-spacing: -.02em; color: var(--cyan-300);
+  transform: skewX(-12deg); transform-origin: 0 100%;
+}
+.title-name {
+  margin: 0; font: 900 240px/1 var(--font-display);
+  text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap;
+  color: var(--white);
+  text-shadow: 10px 10px 0 var(--red);
+  transform: skewX(-12deg); transform-origin: 0 100%;
+}
+.title-tag {
+  margin: 28px 0 0 10px; font: 700 34px/1.2 var(--font-ui); font-style: italic;
+  color: var(--cyan-300);
+}
+.title-press {
+  position: absolute; right: 150px; bottom: 120px; margin: 0;
+  font: 900 64px/1 var(--font-display);
+  text-transform: uppercase; letter-spacing: -.02em; color: var(--white);
+  transform: skewX(-12deg);
+}
+.title-press span { display: inline-block; animation: blink 1.2s steps(1) infinite; }
+
+/* ---------- Pause Menu ---------- */
+.screen--menu { overflow: hidden; }
+
+/* Piringan besar di kiri; tepinya = busur tempat item menu berbaris.
+   Pusat (-420, 540), jari-jari 1500 — samakan dengan ARC di main.js. */
+.menu-disc {
+  position: absolute; z-index: 0;
+  width: 3000px; height: 3000px; left: -1920px; top: -960px;
+  clip-path: circle(50%);
+  background: linear-gradient(90deg, var(--navy-800) 0%, var(--blue-700) 100%);
+  opacity: .92;
+}
+
+/* Teks vertikal raksasa terpotong di tepi kiri */
+.menu-vert {
+  position: absolute; left: -40px; top: 50%; z-index: 1;
+  font: 900 420px/1 var(--font-display);
+  text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap;
+  color: var(--black); opacity: .85;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  pointer-events: none;
+}
+
+/* Ilustrasi diri: duotone biru-cyan-putih, diputar terbalik/miring.
+   Atur --me-rot untuk mengganti sudut. */
+.menu-me {
+  --me-rot: 160deg;
+  position: absolute; left: 90px; top: 280px; z-index: 2;
+  height: 702px; width: 520px;
+  transform: rotate(var(--me-rot));
+  pointer-events: none;
+}
+.menu-me__img {
+  display: block; height: 100%; width: auto; margin: 0 auto;
+  filter: grayscale(1) contrast(1.25) brightness(1.1);
+  mix-blend-mode: screen; opacity: .92;
+}
+.menu-me__ph { display: block; height: 100%; width: 100%; fill: var(--cyan-300); opacity: .4; }
+
+/* Panel status kiri atas */
+.status-card {
+  position: absolute; left: 96px; top: 64px; z-index: 4; min-width: 420px;
+  background: var(--white); border: 3px solid var(--black);
+  transform: skewX(-12deg);
+}
+.status-card__in { padding: 10px 40px 12px 32px; transform: skewX(12deg); color: var(--black); }
+.status-card__label { display: block; font: 600 16px/1.2 var(--font-ui); font-style: italic; color: var(--blue-700); }
+.status-card__value {
+  display: block; font: 900 40px/1.05 var(--font-display);
+  text-transform: uppercase; letter-spacing: -.02em;
+}
+
+/* Daftar menu melengkung */
+.menu-arc { position: absolute; inset: 0; z-index: 3; }
+.menu-list { margin: 0; padding: 0; list-style: none; outline: none; }
+
+.menu-item {
+  position: absolute; left: 0; top: 0; z-index: 2;
+  height: 72px; margin-top: -36px;
+  font: 900 60px/72px var(--font-display);
+  text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap;
+  color: var(--cyan-300);
+  text-shadow: 0 0 14px rgba(43, 200, 245, .65);
+  -webkit-text-stroke: 5px var(--blue-700);
+  paint-order: stroke fill;
+  transform-origin: 0 50%;
+  transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--rot, 0deg)) scale(var(--s, 1)) skewX(-12deg);
+  cursor: pointer;
+}
+.menu-item[aria-selected="true"] {
+  z-index: 3; color: var(--black); text-shadow: none; -webkit-text-stroke: 0;
+}
+
+/* Transisi aktif setelah layout awal agar item tidak "terbang" dari (0,0) */
+.menu-arc.is-ready .menu-item { transition: transform 180ms var(--ease), color 120ms linear; }
+.menu-arc.is-ready .menu-strip { transition: transform 180ms var(--ease); }
+
+/* Strip terpilih: putih + merah offset 8px; meluncur (FLIP) ke baris baru */
+.menu-strip {
+  position: absolute; left: 0; top: 0; z-index: 1;
+  width: 700px; height: 112px; margin-top: -56px;
+  transform-origin: 0 50%;
+  transform: translate(var(--sx, 0px), var(--sy, 0px)) rotate(var(--srot, 0deg)) skewX(-12deg) scaleX(var(--sk, 1));
+  pointer-events: none;
+}
+.menu-strip::before, .menu-strip::after { content: ""; position: absolute; inset: 0; }
+.menu-strip::before { background: var(--red); transform: translate(calc(-8px / var(--sk, 1)), 8px); }
+.menu-strip::after  { background: var(--white); }

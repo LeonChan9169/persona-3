@@ -1,0 +1,85 @@
+/* screen-skill.css — Part 2: SKILL. Referensi video 0:04 & 0:08–0:12.
+   Hanya transform / opacity yang dianimasikan. */
+
+/* Ikon: mask SVG, warna ikut currentColor */
+.sk-ic { display: inline-block; flex: none; width: 40px; height: 40px; background: currentColor;
+  -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+
+/* ---------- Kategori kiri (x 0–720, baris 64px) ---------- */
+.sc { position: absolute; left: 0; top: 210px; width: 720px; z-index: 2; }
+.sc-rows { outline: none; }
+.sc-row { position: relative; isolation: isolate; height: 64px; display: flex; align-items: center; cursor: pointer;
+  color: var(--cyan-300); font: 700 26px/1 var(--font-ui); font-style: italic; white-space: nowrap; }
+.sc-row::before { content: ""; position: absolute; inset: 5px 0 5px -80px; z-index: -1; background: var(--black); transform: skewX(var(--skew)); }
+.sc-row.is-sel::before { background: var(--white); box-shadow: 0 0 0 3px var(--red), 10px 0 0 3px var(--red); }
+.sc-in { display: flex; align-items: center; gap: 16px; width: 100%; padding: 0 30px 0 50px; }
+.sc.is-ready .sc-in { transition: translate 180ms var(--ease); }
+.sc-row.is-sel { color: var(--black); }
+.sc-row.is-sel .sc-in { translate: 22px 0; }
+.sc-nm { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sc-nm b { overflow: hidden; text-overflow: ellipsis; font: 900 26px/1 var(--font-display); text-transform: uppercase; letter-spacing: -.02em; color: var(--white); }
+.sc-row.is-sel .sc-nm b { color: var(--black); }
+.sc-tag { align-self: flex-start; padding: 1px 10px; border-radius: 999px; background: var(--cyan-300); color: var(--navy-900); font: 900 12px/1.2 var(--font-display); }
+.sc-row.is-sel .sc-tag { background: var(--red); color: var(--white); }
+.sc-lv, .sc-hp, .sc-sp { display: flex; align-items: baseline; gap: 5px; }
+.sc-lv { width: 76px; color: var(--white); }
+.sc-hp { width: 66px; color: var(--cyan-400); }
+.sc-sp { width: 66px; color: var(--yellow); }
+.sc-in small { font-size: 15px; opacity: .85; }
+.sc-row.is-sel .sc-lv, .sc-row.is-sel .sc-hp, .sc-row.is-sel .sc-sp { color: var(--black); }
+.sc.is-dim .sc-row:not(.is-sel) { opacity: .5; }
+.sc-legend { margin: 14px 0 0 50px; font: 600 16px/1.3 var(--font-ui); font-style: italic; color: var(--cyan-300); }
+
+/* ---------- Panel skill kanan: meluncur dari kanan ---------- */
+.sp { position: absolute; left: 780px; top: 180px; width: 720px; z-index: 3;
+  visibility: hidden; opacity: 0; transform: translateX(1200px);
+  transition: transform 280ms var(--ease), opacity 200ms linear, visibility 0s linear 280ms; }
+.sp.is-open { visibility: visible; opacity: 1; transform: none;
+  transition: transform 280ms var(--ease), opacity 200ms linear, visibility 0s; }
+.sp-title { margin: 0 0 10px 40px; font: 900 40px/1 var(--font-display); text-transform: uppercase; letter-spacing: -.02em;
+  color: var(--white); text-shadow: 4px 4px 0 var(--red); transform: skewX(var(--skew)); }
+.sp-view { max-height: 480px; overflow: hidden; } /* 8 baris × 60px */
+.sp-rows { outline: none; transition: transform 180ms var(--ease); }
+
+.sr { position: relative; isolation: isolate; height: 60px; display: flex; align-items: center; cursor: pointer;
+  color: var(--white); font: 700 24px/1 var(--font-ui); font-style: italic; white-space: nowrap;
+  animation: rowIn 260ms var(--ease) both; animation-delay: calc(var(--i) * 40ms + 120ms); }
+.sr::before { content: ""; position: absolute; inset: 4px 18px; z-index: -1; background: var(--navy-900); transform: skewX(var(--skew)); }
+.sr.is-sel::before { inset: 2px 14px; background: var(--red); } /* bar merah penuh */
+.sr-in { display: flex; align-items: center; gap: 14px; width: 100%; padding: 0 44px; }
+.sr .sk-ic { width: 24px; height: 24px; color: var(--cyan-300); }
+.sr.is-sel .sk-ic { color: var(--white); }
+.sr-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sr-new { padding: 2px 10px; background: var(--red); color: var(--white); font: 900 16px/1.1 var(--font-display);
+  transform: skewX(var(--skew)); animation: newBlink 900ms ease-in-out 400ms 2; }
+.sr.is-sel .sr-new { background: var(--white); color: var(--red); }
+@keyframes newBlink { 50% { opacity: .15; } }
+
+.sr-seg { display: flex; gap: 4px; }
+.sr-seg i { width: 14px; height: 22px; background: rgba(130, 223, 242, .18); transform: skewX(var(--skew)); }
+.sr-seg i.on { background: var(--cyan-400); }
+.sr.is-sel .sr-seg i { background: rgba(0, 0, 0, .35); }
+.sr.is-sel .sr-seg i.on { background: var(--white); animation: segIn 120ms var(--ease) both; animation-delay: calc(var(--s) * 40ms); }
+@keyframes segIn { from { opacity: 0; transform: skewX(var(--skew)) scaleY(.2); } to { opacity: 1; transform: skewX(var(--skew)); } }
+.sr-lv { min-width: 78px; padding: 6px 14px; border-radius: 999px; background: var(--black); color: var(--white);
+  text-align: center; font: 900 18px/1 var(--font-display); font-style: normal; }
+
+/* ---------- Kotak Info ---------- */
+.si { margin: 16px 0 0 14px; width: 690px; background: var(--navy-900); border-right: 8px solid var(--red); transform: skewX(var(--skew)); }
+.si-in { min-height: 120px; padding: 16px 44px 18px; transform: skewX(calc(var(--skew) * -1)); }
+.si h3 { margin: 0 0 8px; font: 700 18px/1 var(--font-ui); font-style: italic; text-transform: uppercase; color: var(--cyan-300); }
+.si-note { margin: 0; font: 600 20px/1.35 var(--font-ui); color: var(--white);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.si-used { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 0; font: 600 16px/1 var(--font-ui); color: var(--cyan-300); }
+.si-used b { margin-right: 4px; font-style: italic; text-transform: uppercase; }
+.si-used span { padding: 5px 12px; border: 2px solid var(--cyan-300); color: var(--white); transform: skewX(var(--skew)); }
+
+/* ---------- Ilustrasi diri duotone kanan-bawah (pose dibalik dari Home) ---------- */
+.sk-me { position: absolute; right: -40px; bottom: 0; width: 560px; height: 820px; z-index: 1; pointer-events: none; }
+.sk-me img { display: block; height: 100%; width: auto; margin-left: auto; transform: scaleX(-1) rotate(-6deg);
+  filter: grayscale(1) contrast(1.25) brightness(1.1); mix-blend-mode: screen; opacity: .9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sp, .sp.is-open, .sp-rows, .sc.is-ready .sc-in { transition: none; }
+  .sr, .sr-new, .sr.is-sel .sr-seg i.on { animation: none; }
+}

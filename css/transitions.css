@@ -1,0 +1,57 @@
+/* ==========================================================================
+   transitions.css — wipe putih, animasi masuk, kedip, reduced-motion
+   Hanya transform / opacity (dan properti `translate`) yang dianimasikan.
+   ========================================================================== */
+
+/* Bidang putih diagonal. Posisi awal/akhir dikendalikan WAAPI di router.js:
+   kiri-bawah → menutup penuh (350ms) → kanan-atas (300ms). */
+#wipe {
+  position: absolute; left: -1240px; top: -1660px;
+  width: 4400px; height: 4400px; z-index: 100;
+  background: var(--white);
+  transform: translate(-2404px, 2404px) rotate(45deg);
+  visibility: hidden; pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@keyframes rowIn {
+  from { opacity: 0; translate: -48px 0; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes wmIn {
+  from { opacity: 0; translate: -640px 0; }
+  to   { opacity: .85; translate: 0 0; }
+}
+@keyframes blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+@keyframes ftSwap {
+  from { opacity: 0; translate: 0 10px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* Konten masuk berurutan: stagger 40ms per baris lewat --i */
+.stagger,
+.menu-item {
+  animation: rowIn 320ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+/* Watermark masuk dari kiri 400ms */
+.watermark { animation: wmIn 400ms var(--ease) both; }
+
+/* Animasi layar baru baru mulai saat wipe mulai terbuka (.is-in dipasang router) */
+.screen:not(.is-in) * { animation-play-state: paused; }
+
+.ft-guide.is-swap { animation: ftSwap 200ms var(--ease); }
+
+/* ---------- prefers-reduced-motion: wipe → fade 150ms, partikel mati ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .stagger, .menu-item, .watermark, .title-press span, .ft-guide.is-swap {
+    animation: none !important;
+  }
+  .menu-arc.is-ready .menu-item,
+  .menu-arc.is-ready .menu-strip { transition: none; }
+  #particles { display: none; }
+}

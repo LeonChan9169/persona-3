@@ -1,0 +1,94 @@
+/* screen-persona.css — Part 1: PERSONA (Karya). Referensi video 0:24–0:28 & 0:32–1:08.
+   Hanya transform / opacity / translate yang dianimasikan. */
+
+/* ---------- Daftar (1.3) ---------- */
+.pl { position: absolute; left: 0; top: 290px; width: 660px; height: 560px; z-index: 2; }
+.pl-view { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.pl-rows { position: absolute; left: 0; top: 0; width: 620px; outline: none; }
+.pl.is-ready .pl-rows, .pl.is-ready .pl-strip { transition: transform 180ms var(--ease); }
+.pl.is-ready .pl-in { transition: translate 180ms var(--ease); }
+
+.pl-row {
+  position: relative; height: 56px; display: flex; align-items: center;
+  font: 700 26px/1 var(--font-ui); font-style: italic; color: var(--cyan-300); white-space: nowrap; cursor: pointer;
+}
+.pl-row::before { content: ""; position: absolute; inset: 4px 0 4px -80px; background: var(--black); transform: skewX(-12deg); z-index: -2; }
+.pl-in { display: flex; align-items: center; gap: 14px; padding-left: 40px; }
+.pl-row.is-sel { color: var(--black); }
+.pl-row.is-sel .pl-in { translate: 40px 0; }
+.pl-c { min-width: 92px; font: 900 22px/1 var(--font-display); text-transform: uppercase; letter-spacing: -.02em; color: var(--cyan-400); }
+.pl-row.is-sel .pl-c { color: var(--red); }
+.pl-lv { min-width: 64px; }
+.pl-t { max-width: 360px; overflow: hidden; text-overflow: ellipsis; }
+
+.pl-strip { position: absolute; left: 0; top: 0; width: 620px; height: 56px; z-index: -1; }
+.pl-strip::before, .pl-strip::after { content: ""; position: absolute; transform: skewX(-12deg); }
+.pl-strip::before { inset: 1px -3px 1px -83px; background: var(--red); }   /* outline merah 3px */
+.pl-strip::after  { inset: 4px 0 4px -80px; background: var(--white); }
+
+.pl-bar { position: absolute; left: 0; top: 0; width: 10px; height: 560px; z-index: 3; }
+.pl-bar i { display: block; width: 100%; background: var(--black); }
+.pl.is-ready .pl-bar i { transition: transform 180ms var(--ease); }
+
+/* Gambar proyek kanan, menempel bawah, melayang ±8px / 4 dtk */
+.pl-img { position: absolute; left: 900px; bottom: 0; width: 900px; height: 830px; z-index: 1; pointer-events: none; animation: plFloat 4s ease-in-out infinite alternate; }
+@keyframes plFloat { from { translate: 0 -8px; } to { translate: 0 8px; } }
+.pl-pic { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; }
+.pl-pic img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 0 28px rgba(43, 200, 245, .55)); }
+.pl-ph { width: 84%; height: 72%; display: grid; place-items: center; background: linear-gradient(135deg, var(--navy-800), var(--blue-600)); border: 6px solid var(--cyan-300); transform: skewX(-12deg); }
+.pl-ph span { padding: 24px; text-align: center; transform: skewX(12deg); font: 900 72px/1 var(--font-display); text-transform: uppercase; color: var(--white); }
+
+/* ---------- Detail (1.4) ---------- */
+.pd { position: absolute; inset: 0; z-index: 2; }
+.pd > * { animation: rowIn 320ms var(--ease) both; }
+.pd-top { position: absolute; left: -100px; top: 36px; width: 940px; height: 64px; background: var(--white); transform: skewX(-12deg); z-index: 3; }
+.pd-top__in { height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 48px 0 140px; transform: skewX(12deg); }
+.pd-arr { border: 0; background: none; padding: 0; cursor: pointer; font: 900 30px/1 var(--font-display); color: var(--black); }
+.pd-dots i { display: inline-block; width: 12px; height: 12px; margin: 0 7px; border: 2px solid var(--black); border-radius: 50%; }
+.pd-dots i.on { background: var(--black); }
+
+.pd-no { position: absolute; left: -110px; top: 90px; z-index: 0; font: 900 560px/.85 var(--font-display); color: var(--white); opacity: .9; transform: skewX(-12deg); }
+.pd-info { position: absolute; left: 520px; top: 140px; width: 520px; z-index: 2; }
+.pd-cat { display: inline-block; padding: 4px 18px; border-radius: 999px; background: var(--cyan-300); color: var(--navy-900); font: 900 22px/1.2 var(--font-display); text-transform: uppercase; }
+.pd-title { margin: 10px 0 0; font: 900 64px/.98 var(--font-display); text-transform: uppercase; letter-spacing: -.02em; color: var(--white); text-shadow: 6px 6px 0 var(--red); transform: skewX(-12deg); transform-origin: 0 100%; }
+.pd-meta { display: flex; gap: 18px; margin: 14px 0 0; font: 700 28px/1 var(--font-ui); font-style: italic; color: var(--cyan-300); }
+.pd-meta b { color: var(--white); }
+.pd-sum { margin: 12px 0 0; font: 600 22px/1.35 var(--font-ui); color: var(--white); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.pd-atk { position: absolute; left: 520px; top: 450px; display: flex; gap: 28px; z-index: 2; }
+.pd-atk > div { position: relative; isolation: isolate; display: flex; align-items: baseline; gap: 14px; padding: 6px 36px 6px 24px; }
+.pd-atk > div::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--black); transform: skewX(-12deg); }
+.pd-atk small { font: 700 20px/1 var(--font-ui); font-style: italic; text-transform: uppercase; color: var(--cyan-300); }
+.pd-atk strong { font: 900 64px/1 var(--font-display); color: var(--white); }
+.pd-tech { position: absolute; left: 520px; top: 545px; display: flex; flex-wrap: wrap; gap: 10px; width: 520px; z-index: 2; }
+.pd-tech span { padding: 6px 16px; border: 2px solid var(--cyan-300); background: var(--navy-900); transform: skewX(-12deg); font: 700 20px/1 var(--font-ui); color: var(--cyan-300); }
+
+.pd-feat { position: absolute; left: -60px; top: 630px; width: 780px; height: 340px; background: var(--navy-900); border-right: 8px solid var(--red); transform: skewX(-12deg); z-index: 2; overflow: hidden; }
+.pd-feat__in { padding: 26px 56px 20px 120px; transform: skewX(12deg); }
+.pd h3 { margin: 0 0 10px; font: 700 18px/1 var(--font-ui); font-style: italic; text-transform: uppercase; color: var(--cyan-300); }
+.pd-feat ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin: 0; padding: 0; list-style: none; font: 700 24px/1.2 var(--font-ui); color: var(--white); }
+.pd-feat li::before { content: "◆ "; color: var(--cyan-400); }
+.pd-next { margin: 18px 0 0; font: 600 22px/1.3 var(--font-ui); color: var(--white); }
+.pd-next b { margin-right: 8px; color: var(--red); font: 900 22px/1 var(--font-display); }
+
+.pd-stats { position: absolute; left: 800px; top: 630px; width: 520px; height: 300px; background: var(--navy-900); transform: skewX(-12deg); z-index: 2; }
+.pd-stats__in { padding: 22px 40px; transform: skewX(12deg); }
+.pd-st { display: grid; grid-template-columns: 170px 1fr 48px; align-items: center; gap: 12px; height: 51px; }
+.pd-st span { font: 700 20px/1 var(--font-ui); font-style: italic; text-transform: uppercase; color: var(--cyan-300); }
+.pd-st b { text-align: right; font: 900 26px/1 var(--font-display); color: var(--white); }
+.pd-bar { height: 20px; background: var(--black); overflow: hidden; transform: skewX(-12deg); }
+.pd-bar i { display: block; height: 100%; background: var(--cyan-400); transform-origin: 0 50%; transform: scaleX(var(--v)); animation: barFill 500ms var(--ease) both; animation-delay: calc(var(--i) * 60ms); }
+@keyframes barFill { from { transform: scaleX(0); } }
+
+.pd-img { position: absolute; left: 1060px; top: 0; width: 860px; height: 620px; z-index: 1; clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); background: linear-gradient(135deg, rgba(43, 200, 245, .25), rgba(15, 38, 136, .5)); }
+.pd-img .pl-pic { align-items: center; }
+.pd-img .pl-pic img { width: 100%; height: 100%; object-fit: cover; filter: none; }
+.pd-img .pl-ph { height: 100%; width: 100%; border: 0; transform: none; }
+.pd-img .pl-ph span { transform: none; }
+
+.pd-flash { position: absolute; left: -300px; top: -60px; width: 2600px; height: 1200px; z-index: 30; background: var(--white); transform: translateX(-110%) skewX(-12deg); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pd > *, .pd-bar i, .pl-img { animation: none !important; }
+  .pl.is-ready .pl-rows, .pl.is-ready .pl-strip, .pl.is-ready .pl-in, .pl.is-ready .pl-bar i { transition: none; }
+}
